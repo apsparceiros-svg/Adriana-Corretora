@@ -4,13 +4,13 @@
     "tagline": "Imóveis selecionados no Litoral Norte de São Paulo",
     "creci": "CRECI-SP 292502-F",
     "whatsappNumber": "5512992468636",
-    "updatedAt": "2026-12-03T13:56:29.099Z"
+    "updatedAt": "2026-12-03T13:59:20.618Z"
   },
   "imoveis": [
     {
       "id": "6d2a986960d8",
       "ref": "1",
-      "titulo": "Alpha Living/Apartamento - 39,98 á 41,96 m²",
+      "titulo": "Alpha Living01/Apartamento - 39,98 á 41,96 m²",
       "operacao": "Venda",
       "tipo": "Apartamento Lançamento",
       "cidade": "Ubatuba",
@@ -52,7 +52,7 @@
       "lng": "",
       "data_inicio": "",
       "data_final": "",
-      "updatedAt": "2026-12-03T12:49:18.902Z"
+      "updatedAt": "2026-12-03T13:59:19.762Z"
     },
     {
       "id": "9b2eafb3dcf7",
