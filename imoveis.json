@@ -4,13 +4,19 @@
     "tagline": "Imóveis selecionados no Litoral Norte de São Paulo",
     "creci": "CRECI-SP 292502-F",
     "whatsappNumber": "5512992468636",
-    "updatedAt": "2026-12-03T15:26:10.597Z"
+    "heroTitle": "Apartamentos frente ao mar em Ubatuba e Litoral Norte",
+    "heroSubtitle": "Lançamentos pé na areia, coberturas com vista panorâmica e imóveis prontos com documentação verificada e atendimento direto do primeiro contato à escritura.",
+    "brokerName": "Adriana",
+    "brokerRole": "Especialista em Imóveis Frente Mar & Lançamentos",
+    "brokerBio": "Atuação dedicada no Litoral Norte de São Paulo, conectando famílias e investidores aos melhores empreendimentos em Ubatuba. Visitas guiadas, negociação transparente direto com construtoras e análise documental completa.",
+    "brokerPhoto": "./assets/uploads/corretora-perfil_1796313789960_932a01.jpg",
+    "updatedAt": "2026-12-03T16:04:27.624Z"
   },
   "imoveis": [
     {
       "id": "6d2a986960d8",
       "ref": "1",
-      "titulo": "Alpha Living/Apartamento - 39,98 á 41,96 m²",
+      "titulo": "Alpha Living01/Apartamento - 39,98 á 41,96 m²",
       "operacao": "Venda",
       "tipo": "Apartamento Lançamento",
       "cidade": "Ubatuba",
@@ -52,7 +58,7 @@
       "lng": "",
       "data_inicio": "",
       "data_final": "",
-      "updatedAt": "2026-12-03T15:26:08.995Z"
+      "updatedAt": "2026-12-03T13:59:19.762Z"
     },
     {
       "id": "9b2eafb3dcf7",

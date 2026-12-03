@@ -106,17 +106,54 @@
     #filtros-container { padding: 10px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
     #filtros-container > * { min-width: 160px; flex: 1 1 160px; }
 
-    /* ==================== CARROSSEL / DESTAQUES ==================== */
-    #destaques-container{ position:relative; margin-top:15px; }
-    #destaques{ display:flex; gap:12px; overflow-x:auto; scroll-behavior:smooth; padding:0 40px; }
-    #destaques .destaque-card{ min-width:160px; max-width:210px; flex:0 0 auto; border-radius:12px; overflow:hidden; background:#fff; box-shadow:0 4px 12px rgba(0,0,0,0.1); cursor:pointer; transition:transform .2s, box-shadow .2s; text-align:center; padding:8px; }
-    #destaques .destaque-card:hover{ transform:translateY(-3px); box-shadow:0 6px 18px rgba(0,0,0,0.2); }
-    #destaques .destaque-card img{ width:100%; height:140px; object-fit:cover; background:#f4f4f4; border-radius:6px; }
-    #destaques .destaque-card p{ padding:6px; margin:0; font-size:13px; font-weight:600; color:#2d89ef; }
-    #destaques .destaque-sub{ font-size:12px; color:#555; margin-top:6px; }
+    /* ==================== HERO, CORRETORA & 3 DESTAQUES ==================== */
+    .vitrine-wrap { max-width: 1380px; margin: 0 auto; padding: 16px 12px 0 12px; box-sizing: border-box; }
+    .hero-banner { position: relative; border-radius: 16px; overflow: hidden; min-height: 410px; display: flex; align-items: flex-end; background: #0f172a; box-shadow: 0 10px 28px rgba(0,0,0,0.22); }
+    .hero-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hero-scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(2,6,23,0.9), rgba(2,6,23,0.45) 55%, rgba(2,6,23,0.2)); }
+    .hero-inner { position: relative; z-index: 2; width: 100%; padding: 32px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; box-sizing: border-box; }
+    .hero-kicker { margin: 0 0 8px 0; font-size: 13px; color: #bae6fd; font-weight: 500; }
+    .hero-title { margin: 0 0 10px 0; color: #ffffff; font-size: clamp(28px, 3.6vw, 46px); line-height: 1.12; font-weight: 700; max-width: 720px; text-wrap: balance; }
+    .hero-sub { margin: 0; color: #e2e8f0; font-size: 15px; line-height: 1.55; max-width: 620px; }
+    .hero-cta { background: #25D366; color: #ffffff; border: none; border-radius: 8px; padding: 12px 24px; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; text-decoration: none; }
+    .hero-cta:hover { background: #1ebe5d; }
 
-    #destaques-container .destaque-left, #destaques-container .destaque-right{ position:absolute; top:50%; transform:translateY(-50%); font-size:28px; color:#fff; background:rgba(0,0,0,0.4); padding:6px 12px; border-radius:50%; cursor:pointer; z-index:10; user-select:none; }
-    #destaques-container .destaque-left{ left:5px; } #destaques-container .destaque-right{ right:5px; }
+    .broker-card { background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,0.1); display: grid; grid-template-columns: 1fr; }
+    @media(min-width:900px){ .broker-card { grid-template-columns: 340px 1fr; } }
+    .broker-photo-wrap { background: #f1f5f9; min-height: 290px; overflow: hidden; }
+    .broker-photo-wrap img { width: 100%; height: 100%; max-height: 390px; object-fit: cover; object-position: 50% 14%; display: block; }
+    @media(min-width:900px){ .broker-photo-wrap img { max-height: none; } }
+    .broker-body { padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .broker-kicker { margin: 0; font-size: 13px; font-weight: 600; color: #0f766e; }
+    .broker-heading { margin: 6px 0 10px 0; font-size: 24px; line-height: 1.25; color: #0f172a; font-weight: 700; }
+    .broker-bio { margin: 0; font-size: 15px; line-height: 1.6; color: #475569; max-width: 700px; }
+    .broker-pillars { display: grid; grid-template-columns: 1fr; gap: 14px; padding-top: 16px; border-top: 1px solid #e2e8f0; }
+    @media(min-width:640px){ .broker-pillars { grid-template-columns: repeat(3, 1fr); } }
+    .broker-pillars h4 { margin: 0 0 4px 0; font-size: 14px; color: #0f172a; }
+    .broker-pillars p { margin: 0; font-size: 13px; line-height: 1.45; color: #475569; }
+    .broker-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .broker-phone { font-size: 13px; color: #64748b; font-family: monospace; }
+
+    #destaques-container { background: rgba(255,255,255,0.95); border-radius: 16px; padding: 20px; box-shadow: 0 6px 18px rgba(0,0,0,0.1); }
+    .destaques-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .destaques-head h2 { margin: 0; font-size: 20px; color: #0f172a; }
+    .destaques-sub { margin: 2px 0 0 0; font-size: 12px; color: #64748b; }
+    .destaques-controls { display: flex; align-items: center; gap: 8px; }
+    .destaque-ctrl-btn { height: 38px; min-width: 38px; padding: 0 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .destaque-ctrl-btn:hover { background: #f8fafc; }
+    #destaques { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
+    @media(min-width:768px){ #destaques { grid-template-columns: repeat(3, 1fr); } }
+    #destaques .destaque-card { border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; background: #fff; cursor: pointer; transition: transform .2s, box-shadow .2s; display: flex; flex-direction: column; }
+    #destaques .destaque-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.14); }
+    #destaques .destaque-card img { width: 100%; height: 220px; object-fit: cover; background: #f4f4f4; }
+    #destaques .destaque-card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
+    #destaques .destaque-meta { font-size: 12px; color: #64748b; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #destaques .destaque-title { font-size: 15px; font-weight: 700; color: #0f172a; margin: 2px 0 0 0; }
+    #destaques .destaque-price { font-size: 15px; font-weight: 700; color: #2d89ef; margin: 4px 0 0 0; }
+    #destaques .destaque-specs { font-size: 12px; color: #475569; margin: 2px 0 0 0; }
+    #destaques-dots { display: flex; justify-content: center; gap: 6px; margin-top: 14px; }
+    .destaque-dot { height: 8px; width: 8px; border-radius: 999px; border: none; background: #cbd5e1; cursor: pointer; padding: 0; transition: all .2s; }
+    .destaque-dot.active { width: 24px; background: #2d89ef; }
 
     /* ==================== WHATSAPP FIXO ==================== */
     #whatsapp-flutuante {
@@ -199,15 +236,77 @@
     <div class="bg" style="background-image: url('./assets/fallback-house.jpg');"></div>
   </div>
 
-  <!-- Destaques -->
-  <div id="destaques-container" style="display:none;">
-    <span class="nav-arrow destaque-left">&#10094;</span>
-    <div id="destaques"></div>
-    <span class="nav-arrow destaque-right">&#10095;</span>
-  </div>
+  <!-- 1. Foto ampla de apartamento de frente para o mar -->
+  <section class="vitrine-wrap">
+    <div class="hero-banner">
+      <img src="./assets/hero-beachfront.jpg" alt="Apartamento amplo de frente para o mar no Litoral Norte" />
+      <div class="hero-scrim"></div>
+      <div class="hero-inner">
+        <div>
+          <p class="hero-kicker" id="hero-kicker">Ubatuba &amp; Litoral Norte · Frente Mar, Lançamentos e Temporada</p>
+          <h1 class="hero-title" id="hero-title">Apartamentos frente ao mar em Ubatuba e Litoral Norte</h1>
+          <p class="hero-sub" id="hero-subtitle">Lançamentos pé na areia, coberturas com vista panorâmica e imóveis prontos com documentação verificada e atendimento direto do primeiro contato à escritura.</p>
+        </div>
+        <button type="button" class="hero-cta" onclick="document.getElementById('imoveis-app').scrollIntoView({behavior:'smooth'})">Explorar imóveis</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Informações pessoais da corretora -->
+  <section class="vitrine-wrap">
+    <div class="broker-card">
+      <div class="broker-photo-wrap">
+        <img id="broker-photo" src="./assets/uploads/corretora-perfil_1796313789960_932a01.jpg" alt="Adriana — Adriana Corretora" />
+      </div>
+      <div class="broker-body">
+        <div>
+          <p class="broker-kicker" id="broker-kicker">Adriana Corretora · CRECI-SP 292502-F · Especialista em Imóveis Frente Mar &amp; Lançamentos</p>
+          <h2 class="broker-heading">Atendimento pessoal para comprar ou investir no litoral com segurança</h2>
+          <p class="broker-bio" id="broker-bio">Atuação dedicada no Litoral Norte de São Paulo, conectando famílias e investidores aos melhores empreendimentos em Ubatuba. Visitas guiadas, negociação transparente direto com construtoras e análise documental completa.</p>
+        </div>
+        <div class="broker-pillars">
+          <div>
+            <h4>01. Seleção Frente Mar</h4>
+            <p>Curadoria de plantas, posição solar e vista definitiva para o oceano.</p>
+          </div>
+          <div>
+            <h4>02. Segurança Documental</h4>
+            <p>Conferência completa de matrícula, certidões e IPTU antes da proposta.</p>
+          </div>
+          <div>
+            <h4>03. Negociação Direta</h4>
+            <p>Visitas presenciais ou por vídeo com condições especiais de construtora.</p>
+          </div>
+        </div>
+        <div class="broker-actions">
+          <a id="broker-wa-btn" class="hero-cta" href="https://api.whatsapp.com/send?phone=5512992468636" target="_blank" rel="noopener noreferrer">Falar com a Adriana no WhatsApp</a>
+          <span class="broker-phone" id="broker-phone">WhatsApp: 5512992468636</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Três destaques alternando automaticamente -->
+  <section class="vitrine-wrap">
+    <div id="destaques-container" style="display:none;">
+      <div class="destaques-head">
+        <div>
+          <h2>Destaques Selecionados</h2>
+          <p class="destaques-sub" id="destaques-count"></p>
+        </div>
+        <div class="destaques-controls" id="destaques-controls">
+          <button type="button" class="destaque-ctrl-btn destaque-left" aria-label="Destaques anteriores">&#10094;</button>
+          <button type="button" class="destaque-ctrl-btn destaque-pause">Pausar</button>
+          <button type="button" class="destaque-ctrl-btn destaque-right" aria-label="Próximos destaques">&#10095;</button>
+        </div>
+      </div>
+      <div id="destaques"></div>
+      <div id="destaques-dots"></div>
+    </div>
+  </section>
 
   <!-- App -->
-  <div id="imoveis-app" style="padding:12px;">
+  <div id="imoveis-app" style="padding:18px 12px;max-width:1380px;margin:0 auto;">
     <div id="tabs-container" style="margin-bottom:8px;"></div>
     <div id="filtros-container"></div>
     <div id="ordenacao-container" style="margin-top:10px;"></div>
@@ -718,41 +817,90 @@
 
       class Destaques {
         constructor(imoveis, modal) {
-          this.imoveis = imoveis.filter(i => i.destaque);
+          const flagged = imoveis.filter(i => i.destaque);
+          this.imoveis = flagged.length > 0 ? flagged : imoveis;
           if (this.imoveis.length === 0) return;
-          document.getElementById('destaques-container').style.display = 'block';
-          this.renderDestaques(modal);
+          this.modal = modal;
+          this.offset = 0;
+          this.paused = false;
+          this.hovered = false;
+          this.timer = null;
+
+          this.wrap = document.getElementById('destaques-container');
+          this.container = document.getElementById('destaques');
+          this.countEl = document.getElementById('destaques-count');
+          this.dotsEl = document.getElementById('destaques-dots');
+          this.controlsEl = document.getElementById('destaques-controls');
+
+          this.wrap.style.display = 'block';
+          this.countEl.textContent = 'Alternando automaticamente entre ' + this.imoveis.length + ' imóveis em destaque';
+          if (this.imoveis.length <= 3) this.controlsEl.style.display = 'none';
+
+          this.wrap.querySelector('.destaque-left').onclick = () => {
+            this.offset = (this.offset - 3 + this.imoveis.length) % this.imoveis.length;
+            this.renderDestaques();
+          };
+          this.wrap.querySelector('.destaque-right').onclick = () => {
+            this.offset = (this.offset + 3) % this.imoveis.length;
+            this.renderDestaques();
+          };
+          const pauseBtn = this.wrap.querySelector('.destaque-pause');
+          pauseBtn.onclick = () => {
+            this.paused = !this.paused;
+            pauseBtn.textContent = this.paused ? 'Retomar' : 'Pausar';
+          };
+
+          this.wrap.addEventListener('mouseenter', () => { this.hovered = true; });
+          this.wrap.addEventListener('mouseleave', () => { this.hovered = false; });
+
+          this.renderDestaques();
+          if (this.imoveis.length > 3) {
+            this.timer = setInterval(() => {
+              if (!this.paused && !this.hovered) {
+                this.offset = (this.offset + 3) % this.imoveis.length;
+                this.renderDestaques();
+              }
+            }, 5000);
+          }
         }
-        renderDestaques(modal) {
-          const container = document.getElementById('destaques');
-          container.innerHTML = '';
-          const cards = this.imoveis.map(i => {
+        renderDestaques() {
+          this.container.innerHTML = '';
+          const count = Math.min(3, this.imoveis.length);
+          for (let k = 0; k < count; k++) {
+            const i = this.imoveis[(this.offset + k) % this.imoveis.length];
             const card = el('div', { className: 'destaque-card' });
             const imgs = getImgs(i);
             const img = el('img', { src: imgs[0], alt: i.titulo || '' });
             img.onerror = function() { this.src = safeImg('', i.tipo); };
             card.appendChild(img);
-            card.appendChild(el('p', null, '🏠 ' + (i.titulo || '')));
-            card.appendChild(el('p', { className: 'destaque-sub' }, '💰 A partir de R$ ' + Number(i.preco || 0).toLocaleString('pt-BR')));
-            card.appendChild(el('p', { style: 'font-size:12px; color:#555; margin:4px 0;' }, '🛏️ ' + (i.quartos || 0) + ' • 🛁 ' + (i.banheiros || 0) + ' • 🚗 ' + (i.garagem || 0)));
-            card.onclick = () => modal.abrir(i);
-            container.appendChild(card);
-            return card;
-          });
 
-          const cardWidth = (cards[0] ? cards[0].offsetWidth : 180) + 12;
-          let pos = 0;
-          const total = cardWidth * cards.length;
-          let autoPlayTimer = null;
-          const step = () => { pos += cardWidth; if (pos >= total) pos = 0; container.scrollTo({ left: pos, behavior: 'smooth' }); };
-          const startAutoPlay = () => { stopAutoPlay(); if (cards.length > 1) autoPlayTimer = setInterval(step, 4000); };
-          const stopAutoPlay = () => { if (autoPlayTimer) clearInterval(autoPlayTimer); autoPlayTimer = null; };
-          startAutoPlay();
+            const body = el('div', { className: 'destaque-card-body' });
+            const top = el('div');
+            const metaText = [i.cidade, i.bairro, i.operacao].filter(Boolean).join(' · ');
+            top.appendChild(el('p', { className: 'destaque-meta' }, metaText));
+            top.appendChild(el('h3', { className: 'destaque-title' }, i.titulo || ''));
+            body.appendChild(top);
 
-          document.querySelector('.destaque-left').onclick = () => { stopAutoPlay(); pos = pos - cardWidth < 0 ? Math.max(0, total - cardWidth) : pos - cardWidth; container.scrollTo({ left: pos, behavior: 'smooth' }); setTimeout(startAutoPlay, 5000); };
-          document.querySelector('.destaque-right').onclick = () => { stopAutoPlay(); pos = pos + cardWidth >= total ? 0 : pos + cardWidth; container.scrollTo({ left: pos, behavior: 'smooth' }); setTimeout(startAutoPlay, 5000); };
-          container.addEventListener('mouseenter', stopAutoPlay);
-          container.addEventListener('mouseleave', () => setTimeout(startAutoPlay, 1000));
+            const bot = el('div');
+            bot.appendChild(el('p', { className: 'destaque-price' }, 'A partir de R$ ' + Number(i.preco || 0).toLocaleString('pt-BR')));
+            bot.appendChild(el('p', { className: 'destaque-specs' }, (i.quartos || 0) + ' quartos · ' + (i.banheiros || 0) + ' banheiros · ' + (i.garagem || 0) + ' vagas'));
+            body.appendChild(bot);
+
+            card.appendChild(body);
+            card.onclick = () => this.modal.abrir(i);
+            this.container.appendChild(card);
+          }
+
+          this.dotsEl.innerHTML = '';
+          if (this.imoveis.length > 3) {
+            const pages = Math.ceil(this.imoveis.length / 3);
+            const activePage = Math.floor(this.offset / 3);
+            for (let p = 0; p < pages; p++) {
+              const dot = el('button', { type: 'button', className: 'destaque-dot' + (p === activePage ? ' active' : '') });
+              dot.onclick = () => { this.offset = (p * 3) % this.imoveis.length; this.renderDestaques(); };
+              this.dotsEl.appendChild(dot);
+            }
+          }
         }
       }
 
@@ -869,9 +1017,36 @@
         .then(r => r.json())
         .then(data => {
           const dados = Array.isArray(data) ? data : (Array.isArray(data.imoveis) ? data.imoveis : []);
-          if (data && data.site && data.site.whatsappNumber) {
-            whatsappNumber = data.site.whatsappNumber;
-            document.getElementById('whatsapp-flutuante').href = 'https://api.whatsapp.com/send?phone=' + whatsappNumber;
+          if (dados.length > 0) {
+            const kickerEl = document.getElementById('hero-kicker');
+            if (kickerEl) kickerEl.textContent = 'Ubatuba & Litoral Norte · Frente Mar, Lançamentos e Temporada · ' + dados.length + ' imóveis disponíveis';
+          }
+          if (data && data.site) {
+            if (data.site.whatsappNumber) {
+              whatsappNumber = data.site.whatsappNumber;
+              const waHref = 'https://api.whatsapp.com/send?phone=' + whatsappNumber;
+              document.getElementById('whatsapp-flutuante').href = waHref;
+              const bWa = document.getElementById('broker-wa-btn');
+              if (bWa) bWa.href = waHref;
+              const bPhone = document.getElementById('broker-phone');
+              if (bPhone) bPhone.textContent = 'WhatsApp: ' + whatsappNumber;
+            }
+            if (data.site.heroTitle) {
+              const hTitle = document.getElementById('hero-title');
+              if (hTitle) hTitle.textContent = data.site.heroTitle;
+            }
+            if (data.site.heroSubtitle) {
+              const hSub = document.getElementById('hero-subtitle');
+              if (hSub) hSub.textContent = data.site.heroSubtitle;
+            }
+            if (data.site.brokerBio) {
+              const bBio = document.getElementById('broker-bio');
+              if (bBio) bBio.textContent = data.site.brokerBio;
+            }
+            if (data.site.brokerPhoto) {
+              const bImg = document.getElementById('broker-photo');
+              if (bImg) bImg.src = safeImg(data.site.brokerPhoto, '');
+            }
           }
 
           const modal = new ModalImovel('detalhesModal');
